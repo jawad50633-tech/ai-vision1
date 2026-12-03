@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --bg: 11 18 32; --accent: 34 211 238; }
+[data-theme='violet'] { --bg: 22 18 30; --accent: 167 139 250; }
+html { scroll-behavior: smooth; }
+body { @apply bg-bg text-slate-200 antialiased; font-family: Inter, system-ui, sans-serif;
+  background-image: radial-gradient(900px 500px at 80% -10%, rgb(var(--accent) / .12), transparent); }
+.glass { @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl; }
+.btn { @apply rounded-xl px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50; }
+.btn-primary { @apply btn bg-accent text-bg hover:brightness-110; }
+.btn-ghost { @apply btn border border-white/15 hover:bg-white/10; }
+@keyframes ring { from { transform: translate(-50%,-50%) scale(.3); opacity: .9; } to { transform: translate(-50%,-50%) scale(2.4); opacity: 0; } }
+.ring { animation: ring 1s ease-out; }
+@keyframes pop { 0% { transform: translate(-50%,-50%) scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-50%,-80%) scale(1.1); opacity: 0; } }
+.pop { animation: pop 1.4s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .ring, .pop { animation-duration: .01s; } html { scroll-behavior: auto; } }
